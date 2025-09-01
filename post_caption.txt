@@ -1,0 +1,21 @@
+🚀 Cats vs Dogs — Baseline vs Transfer Learning (MobileNetV2)
+
+I ran a fast, apples‑to‑apples comparison between:
+1) A **from‑scratch CNN** (simple conv blocks + DNN head)
+2) **Transfer Learning** with **MobileNetV2**, then optional fine‑tuning of the last N layers
+
+**Why this matters:** If you only have a small dataset or limited time, a good pre‑trained backbone can beat (and stabilize) a scratch model, especially with light augmentations and EarlyStopping.
+
+**Setup (quick):**
+- Data: local `PetImages/Cat, Dog` or fallback to CIFAR‑10 (cats & dogs only)
+- Metrics: accuracy, loss (train/val)
+- Artifacts saved: best weights, history.json, plots
+
+**What I noticed in my run:**
+- TL converges faster and hits a higher **val accuracy** in fewer epochs.
+- The scratch CNN benefits a lot from augmentations but still lags behind on small data.
+- Fine‑tuning only the **last ~40 layers** of MobileNetV2 gave a small but consistent lift over a frozen backbone.
+
+Repo structure + code are clean and runnable — try it yourself and see how far you get in **5–10 minutes** on CPU.
+
+#DeepLearning #ComputerVision #TransferLearning #MobileNetV2 #TensorFlow #AI #ML #TelcoToAI #Portfolio
